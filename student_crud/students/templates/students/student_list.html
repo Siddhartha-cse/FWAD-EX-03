@@ -1,0 +1,25 @@
+{% extends 'students/base.html' %}
+{% block content %}
+<a class="btn add" href="{% url 'student_add' %}">+ Add Student</a>
+
+<table>
+    <tr>
+        <th>ID</th><th>Name</th><th>Roll No</th><th>Email</th><th>Department</th><th>Actions</th>
+    </tr>
+    {% for s in students %}
+    <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.department }}</td>
+        <td>
+            <a class="btn edit" href="{% url 'student_edit' s.id %}">Edit</a>
+            <a class="btn delete" href="{% url 'student_delete' s.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No students yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
